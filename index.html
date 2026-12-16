@@ -324,7 +324,7 @@
       .hero { min-height: max(740px, 100svh); align-items: flex-start; }
       .hero::after { top: 34%; right: -38%; width: 110vw; }
       .hero-grid { inset: 30% 0 0 0; background-size: 48px 48px; }
-      #scene { inset: 27% -14% 0 20%; width: 94%; height: 72%; }
+      #scene { inset: 27% 0 0; width: 100%; height: 72%; }
       .hero-inner { padding-top: 146px; }
       .hero-copy { max-width: 590px; }
       .eyebrow { margin-bottom: 22px; font-size: 10px; }
@@ -592,6 +592,9 @@
         const height = Math.max(1, canvas.clientHeight);
         renderer.setSize(width, height, false);
         camera.aspect = width / height;
+        const mobileLayout = window.matchMedia("(max-width: 760px)").matches;
+        camera.position.set(mobileLayout ? 0 : 5.4, mobileLayout ? 3.3 : 3.05, mobileLayout ? 9.2 : 7.2);
+        camera.lookAt(0, 0.52, 0);
         camera.updateProjectionMatrix();
       };
       const resizeObserver = new ResizeObserver(resize);
