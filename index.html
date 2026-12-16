@@ -593,7 +593,7 @@
         renderer.setSize(width, height, false);
         camera.aspect = width / height;
         const mobileLayout = window.matchMedia("(max-width: 760px)").matches;
-        camera.position.set(mobileLayout ? 0 : 5.4, mobileLayout ? 3.3 : 3.05, mobileLayout ? 9.2 : 7.2);
+        camera.position.set(mobileLayout ? 0 : 5.4, mobileLayout ? 3.5 : 3.05, mobileLayout ? 13 : 7.2);
         camera.lookAt(0, 0.52, 0);
         camera.updateProjectionMatrix();
       };
